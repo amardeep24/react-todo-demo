@@ -2,34 +2,26 @@ import { useState } from 'react';
 import { AddButton, InputRow, TodoTextInput } from './TodoInput.styled.js';
 
 /**
- * TodoInput manages only the text currently being typed.
+ * TodoInput should manage the text currently being typed.
  *
- * React concepts demonstrated here:
- * - useState: local state for the input value
- * - controlled component: input value always comes from React state
- * - synthetic events: React wraps browser events in a cross-browser Event object
- *
- * The todo list itself lives in App. When the user clicks Add, we send the text
- * upward through the onAddTodo callback. That pattern is called "lifting state up".
+ * Your goals in this exercise:
+ * 1. Store the input text in local state with useState
+ * 2. Update that state inside an onChange synthetic event handler
+ * 3. Call onAddTodo when the Add button is clicked
+ * 4. Clear the input after a todo is added
  */
 function TodoInput({ onAddTodo }) {
-  // Local state for the text box. This is separate from the todo list on purpose.
+  // Hint: start with an empty string.
   const [inputText, setInputText] = useState('');
 
-  /**
-   * onChange is a synthetic event handler.
-   * React passes an event object whose target.value contains the latest text.
-   */
+  // Hint: React passes a synthetic event. Use event.target.value.
   function handleInputChange(event) {
-    setInputText(event.target.value);
+    // TODO: update inputText state when the user types
   }
 
-  /**
-   * Clicking Add sends the current text to the parent and clears the input.
-   */
+  // Hint: call onAddTodo(inputText), then reset the input to ''.
   function handleAddClick() {
-    onAddTodo(inputText);
-    setInputText('');
+    // TODO: send the current text to the parent and clear the input
   }
 
   const isAddDisabled = inputText.trim().length === 0;

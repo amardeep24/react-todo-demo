@@ -1,6 +1,6 @@
-# React Todo Demo
+# React Todo Demo — Exercise Branch
 
-A minimal todo app for teaching React fundamentals. Three git branches cover the reference implementation, hands-on exercises, and advanced patterns.
+Practice the core React building blocks by completing the `TODO` comments in the source files.
 
 ## Quick start
 
@@ -11,75 +11,46 @@ npm run dev
 
 Open the URL shown in the terminal (usually `http://localhost:5173`).
 
-## Branches
+## What to build
 
-| Branch | Purpose |
-|--------|---------|
-| `demo` | Complete reference app with explanatory comments |
-| `exercise` | Starter files with TODO hints for learners |
-| `advanced` | Part 2: Context, useRef, useCallback, and Enter key |
+Work through these files in order:
 
-### First-time setup (creates all branches)
+1. **`src/components/TodoInput.jsx`**
+   - Local `useState` for the text field
+   - `onChange` synthetic event handler
+   - Add button handler that calls `onAddTodo`
 
-If you cloned this repo and only see one branch, run:
+2. **`src/App.jsx`**
+   - `useState` for the todo list
+   - `useEffect` to load from `localStorage` on mount
+   - `useEffect` to save whenever `todos` changes
+   - `handleAddTodo` and `handleToggleTodo`
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/setup-branches.ps1
-```
+3. **`src/components/TodoList.jsx`**
+   - Render the list with `map()` and stable `key` props
 
-Or on macOS/Linux:
+4. **`src/components/TodoItem.jsx`**
+   - Checkbox handler that calls `onToggleTodo(todo.id)`
 
-```bash
-bash scripts/setup-branches.sh
-```
+## How to check your work
 
-Then switch branches as needed:
+- Typing updates the input
+- Clicking **Add** appends a todo below the input
+- Checking a box marks the todo complete
+- Refreshing the page keeps your todos (after you implement localStorage)
+
+## Need the full solution?
 
 ```bash
 git checkout demo
-git checkout exercise
+```
+
+## Ready for part 2?
+
+When you are comfortable with props and state, switch to the advanced branch:
+
+```bash
 git checkout advanced
 ```
 
-## Concepts on the demo branch
-
-| Concept | Where to look |
-|---------|----------------|
-| JSX | All files in `src/components/` |
-| Props | `App.jsx` → `TodoApp.jsx` → `TodoList.jsx` → `TodoItem.jsx` |
-| useState | `App.jsx`, `TodoInput.jsx` |
-| Synthetic events | `TodoInput.jsx`, `TodoItem.jsx` |
-| Lifting state up | `TodoInput` calls `onAddTodo` from parent |
-| useEffect + localStorage | `App.jsx` |
-| List rendering + keys | `TodoList.jsx` |
-
-## Project structure
-
-```
-src/
-├── App.jsx                 # Parent: state, localStorage, props
-├── main.jsx
-├── components/
-│   ├── TodoApp.jsx
-│   ├── TodoInput.jsx
-│   ├── TodoList.jsx
-│   ├── TodoItem.jsx
-│   └── *.styled.js         # styled-components styles
-└── utils/
-    └── todoStorage.js      # localStorage helpers
-```
-
-## UI
-
-- White background
-- Rounded text input with an **Add** button beside it
-- Todo list with checkboxes to mark items complete
-- Todos persist across page refresh (via localStorage)
-
-## Dependencies
-
-- **react** / **react-dom** — UI library
-- **styled-components** — component-scoped styling (`*.styled.js`)
-- **vite** — fast dev server (dev dependency only)
-
-No router, no global state library, no test runner — intentionally lightweight for workshops.
+That branch covers **Context**, **useRef**, **useCallback**, and the **Enter key** to add todos.

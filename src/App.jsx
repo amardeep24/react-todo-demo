@@ -14,55 +14,32 @@ import {
 /**
  * App is the top-level parent component.
  *
- * React concepts demonstrated here:
- * - useState lazy initializer: reads localStorage once before the first render
- * - useEffect: saves todos whenever the list changes
- * - props: passes data and callback functions down to child components
- *
- * Why keep todos in App instead of a deeper child?
- * When the page refreshes, in-memory state is lost. By loading saved todos here
- * and passing them as props, we can re-create the UI after a refresh.
+ * Your goals in this exercise:
+ * 1. Keep todos in state with useState
+ * 2. Load saved todos when the app first opens (useEffect + localStorage)
+ * 3. Save todos whenever the list changes (useEffect + localStorage)
+ * 4. Pass todos and callback props down to TodoApp
  */
 function App() {
-  // Lazy initializer: getTodosFromStorage() runs once when state is created.
-  // We read saved todos here instead of in useEffect so we never start with []
-  // and accidentally overwrite localStorage with an empty list on the first save.
-  const [todos, setTodos] = useState(() => getTodosFromStorage());
+  // Hint: this holds the todo list while the app is running.
+  // Hint: use useState(() => getTodosFromStorage()) so saved todos load before the first render.
+  const [todos, setTodos] = useState([]);
 
-  // Whenever todos change, persist them so a refresh does not lose progress.
+  // Hint: run whenever `todos` changes. Persist with saveTodosToStorage(todos).
+  // Important: if you start with useState([]) and save in useEffect, you may overwrite
+  // localStorage with an empty list on refresh. Prefer the lazy initializer above.
   useEffect(() => {
-    saveTodosToStorage(todos);
+    // TODO: save the current todo list to localStorage
   }, [todos]);
 
-  /**
-   * Adds a new todo to state.
-   * We trim whitespace so accidental spaces do not create empty todos.
-   */
+  // Hint: trim the text, ignore empty strings, create a todo with createTodo().
   function handleAddTodo(todoText) {
-    const trimmedText = todoText.trim();
-
-    if (!trimmedText) {
-      return;
-    }
-
-    const newTodo = createTodo(trimmedText);
-
-    // Functional update form is safe when the next state depends on previous state.
-    setTodos((previousTodos) => [...previousTodos, newTodo]);
+    // TODO: add a new todo to state
   }
 
-  /**
-   * Flips the completed flag for one todo.
-   * map() returns a new array, which is important for React state updates.
-   */
+  // Hint: find the matching todo by id and flip its completed boolean.
   function handleToggleTodo(todoId) {
-    setTodos((previousTodos) =>
-      previousTodos.map((todo) =>
-        todo.id === todoId
-          ? { ...todo, completed: !todo.completed }
-          : todo,
-      ),
-    );
+    // TODO: toggle one todo's completed state
   }
 
   return (
@@ -70,10 +47,7 @@ function App() {
       <AppCard>
         <AppTitle>My Todos</AppTitle>
 
-        {/*
-          TodoApp receives everything it needs through props.
-          Data flows down. Events flow up through callback props.
-        */}
+        {/* Hint: pass todos, onAddTodo, and onToggleTodo as props. */}
         <TodoApp
           todos={todos}
           onAddTodo={handleAddTodo}
