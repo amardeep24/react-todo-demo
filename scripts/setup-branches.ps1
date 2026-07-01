@@ -63,7 +63,7 @@ if (-not (Test-Path (Join-Path $projectRoot ".git"))) {
   git init | Out-Null
 }
 
-$hasCommits = git rev-parse --verify HEAD 2>$null
+$hasCommits = (git rev-parse --verify HEAD 2>$null; $LASTEXITCODE -eq 0)
 if (-not $hasCommits) {
   git add .
   git commit -m "Add demo branch: complete React todo reference implementation"
