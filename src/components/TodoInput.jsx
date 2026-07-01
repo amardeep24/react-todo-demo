@@ -1,35 +1,47 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useTodos } from '../context/TodoContext.jsx';
 import { AddButton, InputRow, TodoTextInput } from './TodoInput.styled.js';
 
 /**
- * TodoInput manages only the text currently being typed.
+ * TodoInput demonstrates two advanced patterns:
  *
- * React concepts demonstrated here:
- * - useState: local state for the input value
- * - controlled component: input value always comes from React state
- * - synthetic events: React wraps browser events in a cross-browser Event object
+ * - useRef: keeps a direct reference to the DOM input so we can focus it
+ * - keyboard events: pressing Enter adds a todo, similar to clicking Add
  *
- * The todo list itself lives in App. When the user clicks Add, we send the text
- * upward through the onAddTodo callback. That pattern is called "lifting state up".
+ * It still uses local useState for the draft text being typed.
  */
-function TodoInput({ onAddTodo }) {
-  // Local state for the text box. This is separate from the todo list on purpose.
+function TodoInput() {
+  const { addTodo } = useTodos();
   const [inputText, setInputText] = useState('');
 
-  /**
-   * onChange is a synthetic event handler.
-   * React passes an event object whose target.value contains the latest text.
-   */
+  // useRef stores a value that persists across renders without causing re-renders.
+  const inputElementRef = useRef(null);
+
   function handleInputChange(event) {
     setInputText(event.target.value);
   }
 
-  /**
-   * Clicking Add sends the current text to the parent and clears the input.
-   */
-  function handleAddClick() {
-    onAddTodo(inputText);
+  function submitTodo() {
+    addTodo(inputText);
     setInputText('');
+
+    // Focus the input again so the user can keep typing the next todo quickly.
+    inputElementRef.current?.focus();
+  }
+
+  function handleAddClick() {
+    submitTodo();
+  }
+
+  /**
+   * onKeyDown lets us respond to keyboard input.
+   * event.key === 'Enter' is a common pattern for text-field forms.
+   */
+  function handleInputKeyDown(event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      submitTodo();
+    }
   }
 
   const isAddDisabled = inputText.trim().length === 0;
@@ -37,10 +49,12 @@ function TodoInput({ onAddTodo }) {
   return (
     <InputRow>
       <TodoTextInput
+        ref={inputElementRef}
         type="text"
         placeholder="What do you need to do?"
         value={inputText}
         onChange={handleInputChange}
+        onKeyDown={handleInputKeyDown}
         aria-label="New todo text"
       />
 

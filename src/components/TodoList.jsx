@@ -1,23 +1,18 @@
 import TodoItem from './TodoItem.jsx';
+import { useTodos } from '../context/TodoContext.jsx';
 import { TodoListContainer } from './TodoList.styled.js';
 
 /**
- * TodoList receives an array through props and renders one TodoItem per todo.
- *
- * React concepts demonstrated here:
- * - props: todos and onToggleTodo are passed down from App through TodoApp
- * - list rendering: map() turns data into JSX
- * - keys: each list item needs a stable unique key so React can track changes
+ * TodoList reads todos directly from Context.
+ * No props are needed because the provider sits above this component in the tree.
  */
-function TodoList({ todos, onToggleTodo }) {
+function TodoList() {
+  const { todos } = useTodos();
+
   return (
     <TodoListContainer>
       {todos.map((todo) => (
-        <TodoItem
-          key={todo.id}
-          todo={todo}
-          onToggleTodo={onToggleTodo}
-        />
+        <TodoItem key={todo.id} todo={todo} />
       ))}
     </TodoListContainer>
   );

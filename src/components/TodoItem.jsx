@@ -1,3 +1,4 @@
+import { useTodos } from '../context/TodoContext.jsx';
 import {
   TodoCheckbox,
   TodoLabel,
@@ -6,16 +7,14 @@ import {
 } from './TodoItem.styled.js';
 
 /**
- * TodoItem renders a single todo row with a checkbox.
- *
- * React concepts demonstrated here:
- * - props: receives one todo object and a callback from parent components
- * - JSX expressions: todo.text and todo.completed drive what appears on screen
- * - synthetic events: checkbox changes call back to the parent with the todo id
+ * TodoItem reads the toggleTodo action from Context.
+ * The todo itself is still passed as a prop because it represents one row of data.
  */
-function TodoItem({ todo, onToggleTodo }) {
+function TodoItem({ todo }) {
+  const { toggleTodo } = useTodos();
+
   function handleToggleChange() {
-    onToggleTodo(todo.id);
+    toggleTodo(todo.id);
   }
 
   return (
